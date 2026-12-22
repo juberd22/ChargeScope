@@ -2,9 +2,9 @@ name: Build ChargeScope APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, initial-import ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, initial-import ]
   workflow_dispatch:
 
 jobs:
