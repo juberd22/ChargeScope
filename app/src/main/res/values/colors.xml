@@ -1,0 +1,5 @@
+<resources>
+    <color name="ic_launcher_background">#168447</color>
+    <color name="surface_light">#F7F9F7</color>
+    <color name="surface_dark">#101311</color>
+</resources>

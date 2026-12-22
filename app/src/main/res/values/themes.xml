@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.ChargeScope" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/surface_light</item>
+    </style>
+</resources>
