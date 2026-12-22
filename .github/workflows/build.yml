@@ -50,11 +50,11 @@ jobs:
         if: failure()
         run: |
           if [ -f /tmp/gradle-test.log ]; then
-            ERR=$(grep -E "e: |ERROR:|FAILURE:|What went wrong:|> " /tmp/gradle-test.log | tail -n 15 | tr '\n' ' | ' | cut -c1-900)
+            ERR=$(awk '/What went wrong:/{flag=1} /Try:/{flag=0} flag' /tmp/gradle-test.log | tr '\n' ' ' | tr -s ' ' | cut -c1-900)
             if [ -z "$ERR" ]; then
-              ERR=$(tail -n 20 /tmp/gradle-test.log | tr '\n' ' | ' | cut -c1-900)
+              ERR=$(tail -n 25 /tmp/gradle-test.log | tr '\n' ' ' | tr -s ' ' | cut -c1-900)
             fi
-            echo "::error title=Gradle test failure::$ERR"
+            echo "::error title=Gradle root cause::$ERR"
           fi
 
       - name: Build Debug APK
